@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct MarkdownTableCellOverlayContentEnvironmentKey: @preconcurrency EnvironmentKey {
-    @MainActor static var defaultValue: AnyView? = nil
+struct MarkdownTableCellOverlayContentEnvironmentKey: EnvironmentKey {
+    nonisolated(unsafe) static let defaultValue: AnyView? = nil
 }
 
 extension EnvironmentValues {

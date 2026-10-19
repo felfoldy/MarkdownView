@@ -9,6 +9,8 @@ import SwiftUI
 
 /// Default block quote style that applies to a MarkdownView.
 public struct DefaultBlockQuoteStyle: MarkdownBlockQuoteStyle {
+    nonisolated public init() {}
+
     public func makeBody(configuration: Configuration) -> some View {
         DefaultBlockQuoteView(configuration: configuration)
     }

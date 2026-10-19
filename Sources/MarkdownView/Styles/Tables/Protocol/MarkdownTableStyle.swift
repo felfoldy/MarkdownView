@@ -69,8 +69,10 @@ public protocol MarkdownTableStyle {
 
 // MARK: - Environment Value
 
-struct MarkdownTableStyleKey: @preconcurrency EnvironmentKey {
-    @MainActor static var defaultValue: any MarkdownTableStyle = DefaultMarkdownTableStyle()
+struct MarkdownTableStyleKey: EnvironmentKey {
+    // Read from any thread: SwiftUI's async renderer reads the environment off
+    // the main actor, where a main-actor default traps.
+    nonisolated(unsafe) static let defaultValue: any MarkdownTableStyle = DefaultMarkdownTableStyle()
 }
 
 extension EnvironmentValues {

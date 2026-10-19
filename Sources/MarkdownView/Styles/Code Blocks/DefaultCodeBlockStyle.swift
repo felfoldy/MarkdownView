@@ -19,7 +19,7 @@ public struct DefaultCodeBlockStyle: MarkdownCodeBlockStyle {
     /// Creates a default code block style.
     ///
     /// - Parameter highlighterTheme: The syntax highlighting theme configuration.
-    public init(
+    nonisolated public init(
         highlighterTheme: CodeHighlighterTheme = CodeHighlighterTheme(
             lightModeThemeName: "xcode",
             darkModeThemeName: "dark"
